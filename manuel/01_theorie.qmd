@@ -1,0 +1,232 @@
+# Comprendre la distribution normale
+
+La distribution normale est l'un des modèles les plus utilisés pour
+représenter une variable quantitative continue. Sa forme en cloche est
+familière, mais l'essentiel n'est pas de reconnaître sa silhouette. Il
+faut surtout comprendre comment ses deux paramètres déterminent la
+position et la dispersion de la distribution, comment une valeur
+particulière se traduit en probabilité et pourquoi la standardisation
+permet de ramener toutes les distributions normales à un même modèle de
+référence.
+
+Ce chapitre reprend les notions présentées dans l'onglet **Théorie** de
+*simNormal* et les organise de manière à préparer les explorations qui
+suivront. L'objectif est de comprendre ce que représentent les
+principales quantités utilisées dans l'application plutôt que de
+développer la théorie générale des distributions de probabilité.
+
+## Deux paramètres suffisent
+
+Une distribution normale est entièrement déterminée par sa moyenne $\mu$
+et son écart-type $\sigma$. On peut écrire
+
+$$
+X \sim N(\mu,\sigma).
+$$
+
+La moyenne $\mu$ détermine le centre de la distribution. Si $\mu$ change
+alors que $\sigma$ demeure constant, la courbe se déplace
+horizontalement sans changer de forme. Une augmentation de $\mu$ déplace
+la distribution vers la droite; une diminution la déplace vers la
+gauche.
+
+L'écart-type $\sigma$ détermine la dispersion. Lorsque $\sigma$ est
+petit, les valeurs sont davantage concentrées autour de la moyenne et la
+courbe est plus étroite. Lorsque $\sigma$ augmente, les valeurs sont
+plus dispersées et la courbe s'élargit. Comme l'aire totale sous la
+courbe doit toujours être égale à 1, une distribution plus étalée
+possède également un sommet moins élevé.
+
+L'onglet **Théorie** permet d'observer directement ces deux effets. Il
+est utile de modifier d'abord $\mu$ en conservant $\sigma$ constant,
+puis de faire l'inverse. Cette manipulation sépare visuellement le rôle
+des deux paramètres : $\mu$ agit sur la position, tandis que $\sigma$
+agit sur la dispersion.
+
+## De $X$ à $Z$ : standardiser une valeur
+
+Une valeur de $X$ ne peut être interprétée indépendamment de la
+distribution dont elle provient. Une valeur située 10 unités au-dessus
+de la moyenne peut être très éloignée du centre si $\sigma=2$, mais
+relativement ordinaire si $\sigma=20$. La distance brute doit donc être
+exprimée relativement à la dispersion de la distribution.
+
+Le score standardisé réalise cette transformation :
+
+$$
+z=\frac{x-\mu}{\sigma}.
+$$
+
+Le numérateur $x-\mu$ indique la distance entre une valeur et la
+moyenne. La division par $\sigma$ exprime ensuite cette distance en
+unités d'écart-type. Un score $z=1$ signifie ainsi que la valeur se
+trouve à un écart-type au-dessus de la moyenne; $z=-2$ indique une
+valeur située à deux écarts-types sous la moyenne.
+
+Lorsque $X$ suit une distribution normale de moyenne $\mu$ et
+d'écart-type $\sigma$, sa transformation standardisée suit la
+distribution normale standard :
+
+$$
+X \sim N(\mu,\sigma)
+\quad\Rightarrow\quad
+Z=\frac{X-\mu}{\sigma}\sim N(0,1).
+$$
+
+Cette propriété est fondamentale. Elle signifie qu'il n'est pas
+nécessaire de construire une théorie différente pour chaque combinaison
+possible de $\mu$ et de $\sigma$. Toutes les distributions normales
+peuvent être ramenées à une même échelle standard, celle de $Z$.
+
+## La fonction de densité
+
+La forme exacte de la distribution normale est décrite par sa fonction
+de densité :
+
+$$
+f(x)=
+\frac{1}{\sigma\sqrt{2\pi}}
+e^{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2}.
+$$
+
+Cette expression peut sembler imposante, mais ses composantes reprennent
+essentiellement les idées déjà rencontrées. Le terme $(x-\mu)/\sigma$
+est le score standardisé. Il détermine à quelle distance du centre se
+trouve une valeur relativement à la dispersion. L'exponentielle fait
+ensuite décroître rapidement la densité lorsque l'on s'éloigne de la
+moyenne.
+
+La hauteur de la courbe en un point est une **densité**, et non une
+probabilité. Pour une variable continue, la probabilité associée à une
+valeur ponctuelle est nulle. Les probabilités correspondent plutôt à des
+**aires sous la courbe** sur des intervalles de valeurs. Cette
+distinction entre hauteur et aire est essentielle pour interpréter
+correctement les graphiques de *simNormal*.
+
+## Une probabilité est une aire
+
+Pour une variable normale $X$, la probabilité d'obtenir une valeur
+comprise entre deux bornes $a$ et $b$ correspond à l'aire sous la
+fonction de densité entre ces deux valeurs :
+
+$$
+P(a\leq X\leq b)
+=
+\int_a^b
+\frac{1}{\sigma\sqrt{2\pi}}
+e^{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2}
+\,dx.
+$$
+
+Graphiquement, cette probabilité est représentée par la portion de la
+surface sous la courbe située entre $a$ et $b$. Une aire plus grande
+correspond à une probabilité plus élevée. L'aire totale sous la courbe
+étant égale à 1, toutes les probabilités possibles sont des portions de
+cette aire totale.
+
+La continuité de la distribution a une conséquence pratique importante :
+inclure ou exclure exactement les bornes ne change pas la probabilité.
+Ainsi, pour une variable normale, $P(a<X<b)$ et $P(a\leq X\leq b)$ ont
+la même valeur. L'application utilise généralement la seconde notation
+parce qu'elle rend les régions étudiées plus faciles à lire.
+
+Pour une présentation plus complète des propriétés mathématiques de la distribution normale, voir @johnson1994continuous; pour une introduction pédagogique, voir @illowsky2023introductory.
+
+## La fonction de répartition
+
+La fonction de répartition répond à une question particulièrement
+fréquente : quelle proportion de la distribution se trouve à gauche
+d'une valeur donnée? Elle est définie par
+
+$$
+F(x)=P(X\leq x).
+$$
+
+Pour la distribution normale,
+
+$$
+F(x)
+=
+\int_{-\infty}^{x}
+\frac{1}{\sigma\sqrt{2\pi}}
+e^{-\frac{1}{2}\left(\frac{t-\mu}{\sigma}\right)^2}
+\,dt.
+$$
+
+La fonction de répartition augmente continuellement de 0 vers 1 lorsque
+$x$ se déplace de la gauche vers la droite. À la moyenne, la symétrie de
+la distribution implique $F(\mu)=0,5$. Une valeur située très loin sous
+la moyenne possède une probabilité cumulative proche de 0, tandis qu'une
+valeur située très loin au-dessus possède une probabilité cumulative
+proche de 1.
+
+Dans l'application, cette relation devient particulièrement importante
+dans l'onglet **Variable X**. On part alors d'une valeur de $X$ pour
+déterminer la probabilité qui lui est associée.
+
+## L'opération inverse : la fonction quantile
+
+Il est souvent nécessaire de résoudre le problème inverse. Au lieu de
+demander quelle probabilité correspond à une valeur de $X$, on fixe une
+probabilité cumulative $p$ et on cherche la valeur de $X$ qui lui
+correspond. Cette opération est réalisée par la fonction quantile.
+
+Si $\Phi^{-1}(p)$ désigne le quantile de la distribution normale
+standard, le quantile d'une distribution normale de moyenne $\mu$ et
+d'écart-type $\sigma$ est
+
+$$
+Q(p)=\mu+\sigma\Phi^{-1}(p).
+$$
+
+Par exemple, le quantile correspondant à $p=0,50$ est la moyenne
+elle-même, puisque la moitié de la distribution se trouve à gauche de
+$\mu$. Pour une probabilité cumulative plus élevée, le quantile se situe
+au-dessus de la moyenne; pour une probabilité inférieure à 0,50, il se
+situe en dessous.
+
+Cette opération sera explorée dans l'onglet **Probabilité**. Les onglets
+**Variable X** et **Probabilité** représentent donc deux directions d'un
+même raisonnement : dans le premier, on connaît $X$ et on cherche une
+probabilité; dans le second, on connaît une probabilité et on cherche
+$X$.
+
+## Les propriétés caractéristiques de la normale
+
+La distribution normale est symétrique autour de sa moyenne et possède
+un seul mode. Cette symétrie explique que la moyenne, la médiane et le
+mode coïncident. Elle implique également un coefficient d'asymétrie égal
+à 0.
+
+Sa kurtose est égale à 3 lorsque l'on utilise la définition
+conventionnelle de la kurtose; son excès de kurtose est donc égal à 0.
+Cette distinction sera utile dans l'onglet **Simulation**, où les
+caractéristiques observées d'un échantillon seront comparées aux valeurs
+théoriques de la distribution.
+
+Les points d'inflexion de la courbe se trouvent à $\mu-\sigma$ et
+$\mu+\sigma$. Au-delà de ces points, la courbure change de direction et
+les deux extrémités diminuent progressivement en s'approchant
+asymptotiquement de l'axe horizontal sans jamais l'atteindre.
+
+Ces propriétés décrivent une distribution théorique. Un échantillon
+aléatoire tiré d'une distribution normale ne reproduira jamais
+parfaitement cette forme ni exactement ses paramètres. Cette différence
+entre **modèle théorique** et **observations empiriques** deviendra
+centrale lorsque nous utiliserons la simulation.
+
+## Ce qu'il faut retenir
+
+La distribution normale repose sur une structure simple : $\mu$
+détermine son centre et $\sigma$ sa dispersion. La standardisation
+transforme une valeur de $X$ en une distance exprimée en écarts-types et
+permet de travailler avec la distribution normale standard. La densité
+décrit la forme de la distribution, tandis que les probabilités sont des
+aires sous cette courbe.
+
+Deux opérations complémentaires structurent la suite du parcours. À
+partir d'une valeur de $X$, la fonction de répartition permet d'obtenir
+une probabilité cumulative; à partir d'une probabilité cumulative, la
+fonction quantile permet de retrouver une valeur de $X$. Les deux
+prochains onglets de *simNormal* permettront d'explorer séparément ces
+deux directions.

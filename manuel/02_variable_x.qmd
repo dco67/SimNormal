@@ -1,0 +1,208 @@
+# De la valeur de $X$ à la probabilité
+
+L'onglet **Variable X** part d'une question simple : lorsqu'une valeur
+particulière est située quelque part dans une distribution normale,
+quelle proportion de la distribution se trouve en dessous, au-dessus ou
+entre deux valeurs? Cette question fait passer de la position d'une
+observation sur l'axe horizontal à une aire sous la courbe, donc à une
+probabilité.
+
+Le principe général a été présenté au chapitre précédent. Nous allons
+maintenant l'utiliser comme outil d'interprétation. L'objectif n'est pas
+de calculer des intégrales à la main, mais de comprendre ce que
+représente la probabilité affichée par *simNormal* et comment elle
+dépend de la position d'une valeur relativement à $\mu$ et à $\sigma$.
+
+## Situer une valeur dans la distribution
+
+Considérons une variable $X$ suivant une distribution normale de moyenne
+$\mu$ et d'écart-type $\sigma$ :
+
+$$
+X\sim N(\mu,\sigma).
+$$
+
+Une valeur $x$ partage la distribution en deux régions. La région située
+à gauche correspond à $P(X\leq x)$ et celle située à droite à
+$P(X\geq x)$. Comme l'aire totale sous la courbe vaut 1, ces deux
+probabilités sont complémentaires :
+
+$$
+P(X\geq x)=1-P(X\leq x).
+$$
+
+La position de $x$ par rapport à la moyenne permet déjà d'anticiper le
+résultat. Si $x=\mu$, la symétrie de la normale partage exactement la
+distribution en deux et les deux probabilités valent 0,5. Si $x$ se
+déplace vers la droite, l'aire à gauche augmente et l'aire à droite
+diminue. Le phénomène inverse se produit lorsque $x$ se déplace vers la
+gauche.
+
+Dans l'onglet **Variable X**, la région colorée sous la courbe
+représente directement la probabilité demandée. Il est donc utile
+d'essayer d'estimer visuellement cette aire avant de lire sa valeur
+numérique.
+
+## Probabilité inférieure
+
+La probabilité inférieure correspond à l'aire située à gauche de $x$ :
+
+$$
+P(X\leq x)=F(x).
+$$
+
+Cette quantité est précisément la fonction de répartition présentée au
+chapitre précédent. Elle varie entre 0 et 1 et augmente continuellement
+lorsque $x$ se déplace vers la droite.
+
+Pour une valeur située sous la moyenne, la probabilité inférieure est
+inférieure à 0,5. À la moyenne, elle vaut 0,5. Pour une valeur située
+au-dessus de la moyenne, elle devient supérieure à 0,5. Plus $x$
+s'éloigne vers la droite, plus cette probabilité se rapproche de 1.
+
+Le graphique de la **fonction de répartition** affiché dans *simNormal*
+donne une autre représentation du même résultat. La valeur choisie sur
+l'axe de $X$ correspond à une hauteur sur la courbe cumulative; cette
+hauteur est $P(X\leq x)$. Le graphique de densité montre donc une
+**aire**, tandis que la fonction de répartition montre directement la
+**valeur cumulative de cette aire**.
+
+## Probabilité supérieure
+
+La probabilité supérieure correspond à l'aire située à droite de $x$ :
+
+$$
+P(X\geq x).
+$$
+
+Elle peut être obtenue à partir de la probabilité cumulative :
+
+$$
+P(X\geq x)=1-F(x).
+$$
+
+Cette fois, la probabilité diminue lorsque $x$ se déplace vers la
+droite. Une valeur très élevée laisse peu d'aire au-delà d'elle, tandis
+qu'une valeur très faible laisse presque toute la distribution à sa
+droite.
+
+Il est important de remarquer que la fonction de répartition demeure
+toujours une fonction cumulative **à gauche**. Lorsque l'on demande une
+probabilité supérieure, on ne change pas la définition de $F(x)$ : on
+utilise simplement son complément. Cette distinction aide à comprendre
+pourquoi les logiciels statistiques expriment généralement les
+probabilités normales à partir d'une fonction cumulative unique.
+
+## Probabilité entre deux valeurs
+
+On peut également chercher la probabilité qu'une observation se trouve
+entre deux valeurs $a$ et $b$, avec $a<b$ :
+
+$$
+P(a\leq X\leq b).
+$$
+
+Cette probabilité correspond à l'aire sous la courbe comprise entre les
+deux bornes. Elle peut être calculée comme la différence entre deux
+probabilités cumulatives :
+
+$$
+P(a\leq X\leq b)=F(b)-F(a).
+$$
+
+Cette relation est particulièrement importante. La fonction de
+répartition fournit l'aire accumulée depuis l'extrémité gauche de la
+distribution jusqu'à une valeur donnée. Pour isoler seulement l'aire
+comprise entre $a$ et $b$, on retire donc de $F(b)$ toute l'aire déjà
+accumulée jusqu'à $a$.
+
+Le graphique de la fonction de répartition dans *simNormal* permet de
+voir ces deux valeurs cumulatives simultanément. Leur différence
+correspond exactement à l'aire colorée entre les deux bornes sur le
+graphique de densité.
+
+## Le rôle de la standardisation
+
+Les probabilités dépendent non seulement de la valeur de $X$, mais aussi
+de la distribution dans laquelle cette valeur est située. Une valeur de
+70 n'a donc aucune signification probabiliste en elle-même. Il faut
+connaître $\mu$ et $\sigma$ pour déterminer sa position relative.
+
+La standardisation permet d'exprimer cette position par
+
+$$
+z=\frac{x-\mu}{\sigma}.
+$$
+
+Deux valeurs provenant de distributions normales différentes possèdent
+la même position relative si elles ont le même score $z$. Elles
+déterminent alors la même probabilité cumulative. Par exemple, toute
+valeur située exactement un écart-type au-dessus de sa moyenne possède
+$z=1$, quelles que soient les unités originales de mesure.
+
+Cette propriété explique pourquoi les probabilités de toutes les
+distributions normales peuvent être obtenues à partir de la distribution
+normale standard. Les paramètres $\mu$ et $\sigma$ servent à transformer
+l'échelle originale en échelle standardisée; la relation entre $z$ et la
+probabilité est ensuite toujours la même.
+
+## Quelques repères utiles
+
+Certaines positions dans une distribution normale fournissent des
+repères particulièrement utiles. En raison de la symétrie,
+
+$$
+P(X\leq\mu)=0,5.
+$$
+
+Environ 68,3 % de la distribution se trouve entre $\mu-\sigma$ et
+$\mu+\sigma$ :
+
+$$
+P(\mu-\sigma\leq X\leq\mu+\sigma)\approx0,683.
+$$
+
+Environ 95,4 % se trouve entre $\mu-2\sigma$ et $\mu+2\sigma$, et
+environ 99,7 % entre $\mu-3\sigma$ et $\mu+3\sigma$. Ces valeurs
+constituent la règle souvent appelée **règle 68--95--99,7**.
+
+Ces proportions ne doivent pas être mémorisées comme des nombres isolés.
+Elles donnent surtout une intuition de la rapidité avec laquelle la
+probabilité se concentre autour de la moyenne. Une valeur située à trois
+écarts-types du centre appartient déjà à une région très peu probable de
+la distribution.
+
+## Explorer avec *simNormal*
+
+Une exploration utile consiste à conserver $\mu$ et $\sigma$ constants
+et à déplacer progressivement la valeur de $X$. En mode **Inférieure**,
+l'aire colorée augmente continuellement de 0 vers 1; en mode
+**Supérieure**, elle évolue dans le sens inverse. À la moyenne, les deux
+régions occupent chacune la moitié de la distribution.
+
+Le mode **Entre 2 points** permet ensuite d'examiner une région
+délimitée par deux valeurs. En plaçant les bornes symétriquement autour
+de $\mu$, on peut retrouver les principaux repères de la distribution
+normale. En déplaçant seulement une borne, on voit immédiatement comment
+la différence $F(b)-F(a)$ se traduit par une modification de l'aire sous
+la courbe.
+
+Il est également instructif de modifier $\mu$ ou $\sigma$ puis de
+refaire les mêmes explorations. Ce qui importe alors n'est pas la valeur
+brute de $X$, mais sa position relative au centre et à la dispersion de
+la distribution.
+
+## Ce qu'il faut retenir
+
+L'onglet **Variable X** réalise le passage **valeur → probabilité**. Une
+valeur de $X$ détermine une position dans la distribution, et cette
+position permet de calculer une aire sous la courbe.
+
+La probabilité inférieure est $F(x)$, la probabilité supérieure est son
+complément $1-F(x)$ et la probabilité comprise entre deux bornes est
+$F(b)-F(a)$. La standardisation explique pourquoi ces calculs peuvent
+tous être ramenés à la distribution normale standard.
+
+Le prochain chapitre effectuera le raisonnement en sens inverse. Nous
+partirons d'une probabilité donnée pour déterminer la valeur ou les
+valeurs de $X$ qui lui correspondent.

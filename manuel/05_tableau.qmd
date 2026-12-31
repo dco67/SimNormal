@@ -1,0 +1,344 @@
+# Lire une table de la distribution normale
+
+Aujourd'hui, un logiciel calcule presque instantanément une probabilité
+normale ou un quantile. Les tables de la distribution normale pourraient
+donc sembler appartenir à une autre époque. Elles demeurent pourtant
+utiles sur le plan pédagogique, car elles rendent explicite le lien
+entre **standardisation, score $z$ et aire sous la courbe**. Comprendre
+leur construction permet de mieux comprendre ce que fait un logiciel
+lorsqu'il calcule une probabilité normale.
+
+L'onglet **Tableau** de *simNormal* présente deux formes classiques de
+ces tables. La première donne l'aire comprise entre 0 et une valeur de
+$z$; la seconde fournit directement la probabilité cumulative
+$P(Z\leq z)$. Elles contiennent la même information fondamentale, mais
+l'organisent différemment.
+
+## Pourquoi une seule table suffit
+
+Une variable normale peut avoir n'importe quelle moyenne $\mu$ et
+n'importe quel écart-type positif $\sigma$. Construire une table
+différente pour chaque distribution serait évidemment impossible.
+
+La standardisation résout le problème. Si
+
+$$
+X\sim N(\mu,\sigma),
+$$
+
+alors
+
+$$
+Z=\frac{X-\mu}{\sigma}
+$$
+
+suit la distribution normale standard :
+
+$$
+Z\sim N(0,1).
+$$
+
+Une fois une valeur de $X$ transformée en score $z$, sa position
+relative dans sa distribution est connue. Les probabilités peuvent alors
+être lues dans une seule table, celle de $Z$.
+
+Par exemple, une valeur située à 1,5 écart-type au-dessus de la moyenne
+correspond toujours à $z=1,5$, quelles que soient les unités originales
+de la variable. La probabilité associée à cette position est donc la
+même dans toutes les distributions normales.
+
+## Comment construire une valeur de $z$ dans la table
+
+Les tables traditionnelles décomposent généralement le score $z$ en deux
+parties. La première colonne indique la valeur jusqu'à la première
+décimale et la ligne d'en-tête fournit la deuxième décimale.
+
+Pour chercher
+
+$$
+z=1,96,
+$$
+
+on utilise donc la rangée **1,9** et la colonne **0,06**. Leur
+intersection fournit l'aire correspondant à $z=1,96$ selon le type de
+table utilisé.
+
+C'est la raison pour laquelle *simNormal* colore la première colonne et
+la ligne d'en-tête de la même manière. Ces deux repères doivent être lus
+ensemble : ils servent à reconstruire le score $z$ dont on cherche la
+probabilité.
+
+La valeur inscrite dans la cellule n'est donc pas un autre score $z$.
+Elle représente une **aire**, donc une probabilité.
+
+## La table « Aire entre 0 et z »
+
+La première table de *simNormal* donne
+
+$$
+P(0\leq Z\leq z)
+$$
+
+pour des valeurs positives de $z$. Elle mesure donc l'aire comprise
+entre le centre de la distribution normale standard, $Z=0$, et une
+valeur située à droite du centre.
+
+Comme exactement la moitié de la distribution se trouve à gauche de 0 et
+l'autre moitié à droite, cette aire varie entre 0 et 0,5. Lorsque $z=0$,
+l'aire entre 0 et $z$ est nulle. Lorsque $z$ devient très grand, elle se
+rapproche de 0,5.
+
+Pour $z=1,96$, la table donne approximativement
+
+$$
+P(0\leq Z\leq1,96)=0,4750.
+$$
+
+Cette valeur ne représente donc pas toute la probabilité située à gauche
+de 1,96. Il faut ajouter les 0,5 qui se trouvent déjà à gauche de la
+moyenne :
+
+$$
+P(Z\leq1,96)
+=
+0,5+0,4750
+=
+0,9750.
+$$
+
+Cette distinction explique pourquoi il est indispensable de savoir
+**quel type de table** on consulte avant d'interpréter une valeur.
+
+## Utiliser la symétrie
+
+Une table donnant uniquement l'aire entre 0 et un $z$ positif suffit
+également pour traiter les valeurs négatives, grâce à la symétrie de la
+distribution normale standard.
+
+Les valeurs $z=1,50$ et $z=-1,50$ sont situées à la même distance du
+centre. L'aire entre 0 et chacune de ces valeurs est donc identique :
+
+$$
+P(0\leq Z\leq1,50)
+=
+P(-1,50\leq Z\leq0).
+$$
+
+Ce qui change est la région de la distribution que l'on souhaite
+calculer. Pour obtenir une probabilité cumulative associée à un score
+négatif, l'aire entre 0 et $|z|$ doit être retranchée de 0,5.
+
+Ainsi,
+
+$$
+P(Z\leq-1,96)
+=
+0,5-0,4750
+=
+0,0250.
+$$
+
+La symétrie explique également la relation
+
+$$
+P(Z\leq-z)=P(Z\geq z).
+$$
+
+Une probabilité de queue située à gauche d'un score négatif est donc
+égale à la probabilité de queue située à droite du score positif
+correspondant.
+
+## La table cumulative
+
+La seconde table de *simNormal* donne directement
+
+$$
+P(Z\leq z)=\Phi(z).
+$$
+
+Elle fournit donc l'aire totale située à gauche de $z$. Pour $z=1,96$,
+on lit directement
+
+$$
+\Phi(1,96)=0,9750.
+$$
+
+Pour $z=-1,96$, la table donne directement
+
+$$
+\Phi(-1,96)=0,0250.
+$$
+
+Cette forme de table est plus proche du fonctionnement des logiciels
+statistiques modernes, qui utilisent généralement la fonction de
+répartition cumulative. Elle évite d'avoir à ajouter ou soustraire 0,5
+selon la position du score.
+
+La table cumulative contient néanmoins la même information que la table
+« Aire entre 0 et z ». Pour un score positif,
+
+$$
+\Phi(z)
+=
+0,5+P(0\leq Z\leq z).
+$$
+
+Pour un score négatif,
+
+$$
+\Phi(z)
+=
+0,5-P(z\leq Z\leq0).
+$$
+
+Les deux tables ne décrivent donc pas deux distributions différentes.
+Elles choisissent simplement des points de départ différents pour
+mesurer l'aire.
+
+## Calculer une probabilité supérieure
+
+Une table cumulative donne toujours une aire à gauche. Pour obtenir une
+probabilité située à droite d'un score $z$, on utilise le complément :
+
+$$
+P(Z\geq z)=1-\Phi(z).
+$$
+
+Si
+
+$$
+\Phi(1,96)=0,9750,
+$$
+
+alors
+
+$$
+P(Z\geq1,96)
+=
+1-0,9750
+=
+0,0250.
+$$
+
+Cette opération est exactement la même que celle utilisée dans l'onglet
+**Variable X**. La table ne change pas le raisonnement; elle constitue
+simplement une manière différente d'obtenir numériquement la fonction de
+répartition.
+
+## Calculer une probabilité entre deux scores
+
+Pour une région comprise entre deux scores $z_1$ et $z_2$, avec
+$z_1<z_2$, la table cumulative permet d'utiliser directement
+
+$$
+P(z_1\leq Z\leq z_2)
+=
+\Phi(z_2)-\Phi(z_1).
+$$
+
+Prenons l'intervalle de $-1,96$ à $1,96$. Les valeurs cumulatives sont
+approximativement
+
+$$
+\Phi(-1,96)=0,0250
+$$
+
+et
+
+$$
+\Phi(1,96)=0,9750.
+$$
+
+La probabilité centrale est donc
+
+$$
+P(-1,96\leq Z\leq1,96)
+=
+0,9750-0,0250
+=
+0,9500.
+$$
+
+On retrouve ainsi les 95 % centraux de la distribution normale standard.
+
+Avec la table « Aire entre 0 et z », le même résultat peut être obtenu
+grâce à la symétrie :
+
+$$
+P(-1,96\leq Z\leq1,96)
+=
+2(0,4750)
+=
+0,9500.
+$$
+
+Les deux méthodes conduisent nécessairement au même résultat.
+
+## De $X$ à la table
+
+Lorsqu'une variable n'est pas déjà exprimée sur l'échelle standard, une
+étape doit précéder la lecture de la table. Il faut d'abord calculer
+
+$$
+z=\frac{x-\mu}{\sigma}.
+$$
+
+Supposons par exemple qu'une distribution normale possède une moyenne de
+50 et un écart-type de 10. Pour $X=65$,
+
+$$
+z=
+\frac{65-50}{10}
+=
+1,50.
+$$
+
+La table est ensuite consultée à la rangée 1,5 et à la colonne 0,00.
+Toute la suite du calcul porte sur $Z$, mais la probabilité obtenue
+s'applique bien à la valeur originale $X=65$ dans la distribution
+$N(50,10)$.
+
+C'est précisément cette transformation qui permet à une table unique de
+servir pour toutes les distributions normales.
+
+## Pourquoi comprendre les tables si le logiciel calcule tout?
+
+Dans la pratique, on utilisera presque toujours un logiciel pour obtenir
+des probabilités normales. L'objectif de l'onglet **Tableau** n'est donc
+pas de remplacer ces outils ni d'encourager le calcul manuel
+systématique.
+
+La table rend cependant visibles plusieurs idées que le logiciel peut
+masquer. Elle montre qu'une probabilité normale dépend d'abord d'une
+**position standardisée**, que cette position est traduite en **aire
+cumulative**, et que les probabilités entre deux valeurs sont obtenues
+par différence entre deux aires cumulatives.
+
+Autrement dit, la table permet de voir la mécanique qui se cache
+derrière une commande informatique. Une fois cette mécanique comprise,
+le calcul automatisé devient plus facile à interpréter et les erreurs de
+raisonnement (confondre une queue avec une probabilité cumulative,
+par exemple) deviennent plus faciles à détecter.
+
+Des présentations complémentaires de la distribution normale, de la standardisation et du calcul des probabilités sont proposées par le NIST [@nist_normal_eda] et dans le cours de probabilité de Penn State [@pennstate_normal].
+
+
+
+## Ce qu'il faut retenir
+
+Une table de la normale associe un score standardisé $z$ à une aire sous
+la distribution normale standard. La première colonne et la ligne
+d'en-tête servent ensemble à reconstruire la valeur de $z$.
+
+La table **Aire entre 0 et z** mesure seulement l'aire comprise entre le
+centre de la distribution et un score positif. La table **Probabilité
+cumulative** fournit directement $\Phi(z)=P(Z\leq z)$. Les deux
+contiennent la même information et sont reliées par la symétrie de la
+distribution normale.
+
+Les tables permettent de comprendre le mécanisme des calculs, mais il
+n'est pas nécessaire de les utiliser pour chaque problème. Le dernier
+chapitre présentera justement le **Calculateur** de *simNormal*, qui
+automatise les deux opérations fondamentales rencontrées depuis le début
+: obtenir une probabilité à partir de valeurs de $X$ et obtenir une
+valeur de $X$ à partir d'une probabilité.

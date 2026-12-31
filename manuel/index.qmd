@@ -1,0 +1,49 @@
+---
+title: ""
+page-layout: full
+---
+
+::: {.content-hidden when-format="epub"}
+
+::: {.content-visible when-format="html"}
+
+![](cover.png){fig-align="center" width="78%"}
+
+:::
+
+:::                                           
+
+
+# Distribution normale {.unnumbered}
+
+**Application** : [shiny.dcstats.org/SimNormal](https://shiny.dcstats.org/SimNormal/){target="_blank"}
+
+## Manuel d’accompagnement de l’application *simNormal* {.unnumbered}
+
+Ce manuel accompagne l’application **simNormal**, conçue pour explorer la distribution normale de manière interactive. Il suit le même parcours que l’application : comprendre les paramètres de la distribution, relier des valeurs de $X$ à des probabilités, effectuer l’opération inverse à partir d’une probabilité, observer le comportement d’échantillons simulés, lire une table de la normale standard et utiliser un calculateur de probabilités et de quantiles.
+
+L’objectif n’est pas de présenter un traité général de probabilités. Le manuel se concentre plutôt sur les idées nécessaires pour comprendre ce que représente une distribution normale, interpréter les graphiques et les résultats produits par l’application, et passer avec assurance entre une valeur, une probabilité et un quantile.
+
+La distribution normale est entièrement déterminée par deux paramètres : sa moyenne $\mu$, qui fixe sa position, et son écart-type $\sigma$, qui détermine sa dispersion. Une variable $X$ suivant une loi normale sera notée
+
+$$
+X \sim N(\mu,\sigma).
+$$
+
+La distribution normale standard correspond au cas particulier $\mu=0$ et $\sigma=1$. Elle joue un rôle central, car toute variable normale peut être standardisée à l’aide du score
+
+$$
+Z=\frac{X-\mu}{\sigma}.
+$$
+
+L’application permettra d’explorer ces relations directement plutôt que de les considérer uniquement comme des formules abstraites.
+
+## Comment utiliser ce manuel {.unnumbered}
+
+Le manuel est conçu pour être utilisé conjointement avec **simNormal**. Chaque chapitre introduira les notions nécessaires à une partie précise de l’application, puis montrera comment les interpréter. Lorsque l’interface permet déjà de comprendre directement un phénomène par manipulation ou par visualisation, le texte évitera de répéter inutilement ce que l’application montre mieux.
+
+Le parcours suivra l’ordre des onglets de l’application :
+
+**Théorie → Variable X → Probabilité → Simulation → Tableau → Calculateur.**
+
+Cet ordre n’est pas obligatoire pour une consultation ponctuelle, mais il constitue le parcours recommandé pour une première utilisation.

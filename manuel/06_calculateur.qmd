@@ -1,0 +1,274 @@
+# Calculer une probabilité ou un quantile
+
+Le dernier onglet de *simNormal* rassemble les deux opérations qui ont
+structuré l'ensemble du parcours. La première consiste à partir de
+valeurs de $X$ pour calculer une probabilité; la seconde part d'une
+probabilité cumulative pour retrouver une valeur de $X$. Le
+**Calculateur** n'introduit donc pas une nouvelle théorie : il met en
+pratique, dans un même outil, les relations étudiées dans les chapitres
+précédents.
+
+L'intérêt de cet onglet est aussi de conserver un lien visible entre le
+résultat numérique et la mathématique qui le produit. Le logiciel
+effectue le calcul, mais les formules affichées rappellent ce que
+représente réellement l'opération.
+
+## Calculer une probabilité entre deux valeurs
+
+Supposons que
+
+$$
+X\sim N(\mu,\sigma)
+$$
+
+et que l'on souhaite calculer la probabilité qu'une observation se
+trouve entre deux valeurs $a$ et $b$ :
+
+$$
+P(a\leq X\leq b).
+$$
+
+Du point de vue de la fonction de densité, cette probabilité est l'aire
+sous la courbe entre les deux bornes :
+
+$$
+P(a\leq X\leq b)
+=
+\int_a^b
+\frac{1}{\sigma\sqrt{2\pi}}
+e^{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2}
+\,dx.
+$$
+
+Cette expression rappelle la définition mathématique de la probabilité
+dans une distribution continue. Le Calculateur l'affiche parce qu'elle
+permet de garder en vue ce que le nombre obtenu représente : une **aire
+sous la courbe**, et non simplement le résultat d'une commande
+informatique.
+
+En pratique, le calcul peut être exprimé plus simplement à l'aide de la
+fonction de répartition :
+
+$$
+P(a\leq X\leq b)
+=
+F(b)-F(a).
+$$
+
+La standardisation des deux bornes donne
+
+$$
+z_a=\frac{a-\mu}{\sigma}
+$$
+
+et
+
+$$
+z_b=\frac{b-\mu}{\sigma}.
+$$
+
+On peut alors écrire
+
+$$
+P(a\leq X\leq b)
+=
+P(z_a\leq Z\leq z_b)
+=
+\Phi(z_b)-\Phi(z_a).
+$$
+
+Le Calculateur montre ainsi plusieurs expressions d'une même probabilité
+: l'aire sous la densité, la région correspondante sur l'échelle
+standardisée et la différence entre deux probabilités cumulatives.
+
+## Lire le graphique
+
+Les deux limites définies dans le Calculateur apparaissent sur la
+distribution normale et délimitent la région dont la probabilité est
+calculée. Le graphique doit être lu conjointement avec l'expression
+numérique : les bornes sont des **positions sur l'axe de $X$**, tandis
+que le résultat est une **aire**.
+
+Déplacer une borne vers l'extérieur augmente généralement l'aire
+comprise entre les deux limites; la déplacer vers l'intérieur la
+diminue. Lorsque les bornes sont placées symétriquement autour de $\mu$,
+la région centrale est elle aussi symétrique.
+
+Cette représentation fournit une vérification intuitive du résultat. Une
+très grande région centrale devrait correspondre à une probabilité
+élevée; une bande étroite ou une région située loin dans une queue
+devrait correspondre à une probabilité plus faible. Le graphique ne
+remplace pas le calcul, mais il aide à repérer un résultat qui serait
+manifestement incompatible avec la région représentée.
+
+## Calculer un quantile
+
+La deuxième partie du Calculateur effectue l'opération inverse. On
+fournit une probabilité cumulative $p$ et on cherche la valeur $x$ telle
+que
+
+$$
+P(X\leq x)=p.
+$$
+
+Pour la distribution normale standard, le score correspondant est
+
+$$
+z=\Phi^{-1}(p).
+$$
+
+Le retour à l'échelle originale s'effectue par
+
+$$
+x=\mu+\sigma z.
+$$
+
+Ainsi,
+
+$$
+Q(p)
+=
+\mu+\sigma\Phi^{-1}(p).
+$$
+
+Le quantile est donc une **position sur l'axe de $X$** associée à une
+aire cumulative donnée. Si $p=0,50$, le quantile est $\mu$. Si $p$ est
+supérieur à 0,50, il se situe au-dessus de la moyenne; s'il est
+inférieur à 0,50, il se situe en dessous.
+
+## Un exemple
+
+Prenons une distribution normale de moyenne 0 et d'écart-type 10 :
+
+$$
+X\sim N(0,10).
+$$
+
+Si les deux bornes sont $-10$ et $10$, leur standardisation donne
+
+$$
+z_1=\frac{-10-0}{10}=-1
+$$
+
+et
+
+$$
+z_2=\frac{10-0}{10}=1.
+$$
+
+La probabilité recherchée est donc
+
+$$
+P(-10\leq X\leq10)
+=
+P(-1\leq Z\leq1).
+$$
+
+À l'aide de la fonction de répartition,
+
+$$
+P(-1\leq Z\leq1)
+=
+\Phi(1)-\Phi(-1)
+\approx
+0,8413-0,1587
+=
+0,6826.
+$$
+
+On retrouve ainsi la proportion d'environ 68,3 % située à moins d'un
+écart-type de la moyenne.
+
+Effectuons maintenant l'opération inverse. Si l'on cherche le quantile
+correspondant à une probabilité cumulative de 0,95, le score standardisé
+est approximativement
+
+$$
+\Phi^{-1}(0,95)\approx1,6449.
+$$
+
+Le quantile sur l'échelle originale vaut alors
+
+$$
+Q(0,95)
+=
+0+10(1,6449)
+\approx16,449.
+$$
+
+Environ 95 % de la distribution se trouve donc sous 16,449 et 5 %
+au-dessus.
+
+Ces deux calculs illustrent les deux directions complémentaires réunies
+dans le Calculateur : **bornes → probabilité** et **probabilité →
+quantile**.
+
+## Le logiciel calcule, mais l'interprétation reste essentielle
+
+L'automatisation du calcul élimine la nécessité d'effectuer manuellement
+les intégrales ou de consulter systématiquement une table. Elle ne
+dispense cependant pas de déterminer quelle probabilité est recherchée
+ni d'interpréter correctement le résultat.
+
+Avant d'utiliser le Calculateur, il est utile de formuler la question en
+termes de région : cherche-t-on une aire entre deux valeurs, une aire
+cumulative à gauche d'une valeur ou la position correspondant à une
+proportion donnée? Une fois cette question clarifiée, le choix du calcul
+devient généralement évident.
+
+Le graphique constitue ensuite un contrôle supplémentaire. La région
+colorée et la position du quantile doivent être compatibles avec le sens
+de la question et avec l'ordre de grandeur de la probabilité obtenue.
+
+Dans R, ces opérations correspondent notamment aux fonctions `dnorm()`, `pnorm()`, `qnorm()` et `rnorm()` du package `stats` [@r_normal].
+
+## Le parcours complet
+
+Les différents onglets de *simNormal* peuvent maintenant être considérés
+comme les étapes d'un même raisonnement.
+
+L'onglet **Théorie** présente la distribution, ses paramètres, sa
+densité, la standardisation et les relations entre valeurs, probabilités
+et quantiles. **Variable X** part d'une position dans la distribution
+pour déterminer une probabilité. **Probabilité** inverse cette relation
+et retrouve une position à partir d'une aire donnée. **Simulation**
+confronte ensuite le modèle théorique à des échantillons aléatoires.
+**Tableau** rend visible la relation historique entre score standardisé
+et aire sous la normale standard. Enfin, **Calculateur** rassemble les
+principales opérations dans un outil direct.
+
+Au terme de ce parcours, l'essentiel tient à quelques idées liées entre
+elles : une distribution normale est définie par $\mu$ et $\sigma$; la
+standardisation exprime une valeur en unités d'écart-type; une
+probabilité est une aire sous la courbe; la fonction de répartition
+transforme une valeur en probabilité cumulative; la fonction quantile
+effectue l'opération inverse.
+
+## Ce qu'il faut retenir
+
+Le Calculateur automatise les deux transformations fondamentales de
+*simNormal* :
+
+$$
+\text{valeurs de }X
+\longrightarrow
+\text{probabilité}
+$$
+
+et
+
+$$
+\text{probabilité cumulative}
+\longrightarrow
+\text{quantile de }X.
+$$
+
+Pour une probabilité entre deux bornes, le calcul repose sur la
+différence entre deux valeurs de la fonction de répartition. Pour un
+quantile, il repose sur l'inverse de cette fonction, suivi du retour à
+l'échelle originale par $\mu+\sigma z$.
+
+Les formules, les tables, les graphiques et le Calculateur ne
+constituent donc pas des méthodes concurrentes. Ce sont différentes
+façons de représenter et d'utiliser les mêmes relations fondamentales de
+la distribution normale.

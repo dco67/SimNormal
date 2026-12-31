@@ -1,0 +1,75 @@
+project:
+  type: book
+  output-dir: _book
+
+lang: fr
+
+book:
+  sidebar:
+    header: "[🖥️ Ouvrir l’application](https://shiny.dcstats.org/SimNormal/){.lien-app target=\"_blank\" style=\"display: inline-block; font-size: 1.05rem; font-weight: 600; line-height: 1.4; padding: .45rem .8rem; border-radius: .4rem; background: #0a58ca; color: #fff; text-decoration: none;\"}"
+  title: "Distribution normale"
+  subtitle: "Manuel d’accompagnement de l’application simNormal"
+  author: "Daniel Coulombe"
+  downloads: [pdf, epub]
+
+  chapters:
+    - index.qmd
+    - 01_theorie.qmd
+    - 02_variable_x.qmd
+    - 03_probabilite.qmd
+    - 04_simulation.qmd
+    - 05_tableau.qmd
+    - 06_calculateur.qmd
+    - references.qmd
+    
+  page-footer:
+    left: "La distribution Normale"
+    right: "Daniel Coulombe"
+
+bibliography: references.bib
+
+format:
+  html:
+    theme: flatly
+    toc: true
+    toc-depth: 3
+#    toc-title: "Sur cette page"
+    toc-location: right
+    number-sections: true
+    fig-align: center
+    fig-cap-location: bottom
+    tbl-cap-location: top
+    code-copy: true
+    smooth-scroll: true
+  pdf:
+    documentclass: scrbook
+    papersize: letter
+    geometry:
+      - top=2.5cm
+      - bottom=2.5cm
+      - left=3cm
+      - right=2cm
+    number-sections: true
+    fig-align: center
+    toc: true
+    toc-depth: 2
+    toc-title: "Table des matières"
+    include-before-body: cover.tex
+    include-in-header:
+      text: |
+        \usepackage{amsmath}
+        \usepackage{amssymb}
+        \usepackage{graphicx}
+        \usepackage{eso-pic}
+  epub:
+    number-sections: true
+    cover-image: cover.png
+    toc: true
+    toc-depth: 2
+    toc-title: "Table des matières"
+
+execute:
+  echo: false            
+  warning: false
+  message: false
+  freeze: auto  

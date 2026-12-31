@@ -1,0 +1,289 @@
+# De la probabilité à la valeur de $X$
+
+L'onglet **Probabilité** inverse le raisonnement du chapitre précédent.
+Au lieu de choisir une valeur de $X$ et de déterminer l'aire qui lui
+correspond, on fixe maintenant une probabilité et on cherche la valeur
+--- ou les valeurs --- qui délimitent cette aire sous la courbe normale.
+
+Cette opération est celle des **quantiles**. Elle est omniprésente en
+statistique : déterminer un seuil dépassé par seulement 5 % des
+observations, trouver les valeurs qui délimitent les 95 % centraux d'une
+distribution ou identifier la valeur correspondant à un centile donné
+sont tous des problèmes de quantiles.
+
+## Inverser la fonction de répartition
+
+La fonction de répartition associe à une valeur $x$ une probabilité
+cumulative :
+
+$$
+F(x)=P(X\leq x).
+$$
+
+La fonction quantile effectue l'opération inverse. Si une probabilité
+cumulative $p$ est connue, elle fournit la valeur $x$ telle que
+
+$$
+P(X\leq x)=p.
+$$
+
+On peut écrire cette relation sous la forme
+
+$$
+x=F^{-1}(p).
+$$
+
+Pour la distribution normale standard, la fonction de répartition est
+généralement notée $\Phi$ et sa fonction inverse $\Phi^{-1}$. Le
+quantile standard associé à une probabilité $p$ est donc
+
+$$
+z=\Phi^{-1}(p).
+$$
+
+Pour revenir à l'échelle originale de $X$, il suffit d'inverser la
+standardisation :
+
+$$
+x=\mu+\sigma z.
+$$
+
+On obtient ainsi
+
+$$
+x=\mu+\sigma\Phi^{-1}(p).
+$$
+
+Cette formule exprime simplement le chemin parcouru : **probabilité →
+score standardisé → valeur de $X$**.
+
+## Une probabilité inférieure
+
+Supposons que l'on cherche la valeur $x$ sous laquelle se trouve une
+proportion $p$ de la distribution :
+
+$$
+P(X\leq x)=p.
+$$
+
+Si $p=0,50$, la valeur recherchée est la moyenne, puisque la
+distribution normale est symétrique :
+
+$$
+P(X\leq\mu)=0,50.
+$$
+
+Si $p>0,50$, le quantile se situe au-dessus de la moyenne. Si $p<0,50$,
+il se situe en dessous. Plus la probabilité se rapproche de 1, plus la
+valeur recherchée se déplace vers l'extrémité droite de la distribution;
+plus elle se rapproche de 0, plus elle se déplace vers l'extrémité
+gauche.
+
+Dans *simNormal*, le mode **Inférieure** permet d'observer directement
+cette relation. La probabilité choisie détermine l'aire colorée à
+gauche, tandis que la valeur de $X$ correspondante apparaît à la
+frontière de cette région.
+
+## Une probabilité supérieure
+
+On peut plutôt chercher une valeur $x$ telle qu'une proportion donnée de
+la distribution se trouve au-dessus d'elle :
+
+$$
+P(X\geq x)=p.
+$$
+
+La fonction de répartition étant définie à gauche, on transforme d'abord
+cette probabilité supérieure en probabilité cumulative :
+
+$$
+P(X\leq x)=1-p.
+$$
+
+La valeur recherchée est donc
+
+$$
+x=F^{-1}(1-p).
+$$
+
+Cette relation permet de comprendre un résultat qui peut sembler
+contre-intuitif au premier abord : une petite probabilité supérieure
+correspond à une valeur élevée. Si seulement 5 % de la distribution doit
+se trouver au-dessus d'un seuil, ce seuil doit nécessairement être placé
+assez loin à droite.
+
+Inversement, si la probabilité supérieure est grande, le seuil se
+déplace vers la gauche. Le graphique de *simNormal* permet de voir
+immédiatement cette relation entre la taille de l'aire demandée et la
+position de la valeur qui la délimite.
+
+## Une probabilité centrale
+
+Une autre question fréquente consiste à chercher deux valeurs délimitant
+une proportion centrale de la distribution. Si l'on souhaite conserver
+une probabilité centrale $p$, la probabilité restante est
+
+$$
+1-p.
+$$
+
+En raison de la symétrie de la distribution normale, cette probabilité
+est partagée également entre les deux extrémités. Chaque queue contient
+donc
+
+$$
+\frac{1-p}{2}.
+$$
+
+Les deux probabilités cumulatives correspondant aux bornes sont alors
+
+$$
+p_L=\frac{1-p}{2}
+$$
+
+et
+
+$$
+p_U=1-\frac{1-p}{2}.
+$$
+
+Les bornes recherchées sont les quantiles associés à ces deux
+probabilités :
+
+$$
+x_L=\mu+\sigma\Phi^{-1}(p_L)
+$$
+
+et
+
+$$
+x_U=\mu+\sigma\Phi^{-1}(p_U).
+$$
+
+Pour une probabilité centrale de 0,95, par exemple, il reste 0,05 à
+l'extérieur de la région centrale, soit 0,025 dans chaque queue. Les
+bornes correspondent donc aux quantiles 0,025 et 0,975 de la
+distribution.
+
+Cette logique est à l'origine de nombreux intervalles utilisés en
+statistique. Il est plus important d'en comprendre la construction que
+de mémoriser une valeur particulière.
+
+## Une probabilité répartie dans les deux extrémités
+
+On peut également poser la question complémentaire : quelles valeurs
+délimitent une probabilité totale $p$ répartie également dans les deux
+queues de la distribution?
+
+Chaque queue contient alors
+
+$$
+\frac{p}{2}.
+$$
+
+La borne inférieure correspond à la probabilité cumulative $p/2$, tandis
+que la borne supérieure correspond à
+
+$$
+1-\frac{p}{2}.
+$$
+
+La région centrale comprise entre les deux bornes possède une
+probabilité $1-p$.
+
+Cette manière de raisonner est particulièrement utile lorsqu'on
+s'intéresse à des valeurs **extrêmes**, c'est-à-dire à des observations
+suffisamment éloignées de la moyenne dans l'une ou l'autre direction. La
+symétrie de la normale permet de répartir exactement la même probabilité
+dans les deux extrémités.
+
+## Le rôle de $\mu$ et de $\sigma$
+
+Pour une probabilité donnée, le quantile standard $z$ ne dépend que de
+cette probabilité. Les paramètres $\mu$ et $\sigma$ interviennent
+ensuite pour replacer le résultat sur l'échelle originale :
+
+$$
+x=\mu+\sigma z.
+$$
+
+Modifier $\mu$ déplace donc tous les quantiles de la même quantité. Si
+la moyenne augmente de 10 unités, chaque quantile augmente également de
+10 unités.
+
+Modifier $\sigma$ agit plutôt sur leur distance à la moyenne. Lorsque
+$\sigma$ augmente, les quantiles situés au-dessus de la moyenne s'en
+éloignent vers la droite et ceux situés sous la moyenne s'en éloignent
+vers la gauche. Une distribution plus dispersée exige donc des bornes
+plus éloignées pour contenir une même proportion centrale.
+
+Cette distinction est facile à explorer dans *simNormal*. Il suffit de
+conserver la même probabilité tout en faisant varier successivement
+$\mu$ puis $\sigma$.
+
+## Probabilité et quantile : deux lectures d'une même relation
+
+Les onglets **Variable X** et **Probabilité** ne présentent pas deux
+phénomènes différents. Ils parcourent la même relation dans des
+directions opposées.
+
+Dans **Variable X**, on connaît la position sur l'axe horizontal et on
+cherche l'aire correspondante :
+
+$$
+x \longrightarrow F(x)=p.
+$$
+
+Dans **Probabilité**, on connaît l'aire et on cherche la position qui la
+délimite :
+
+$$
+p \longrightarrow F^{-1}(p)=x.
+$$
+
+Cette réversibilité est une idée centrale. Elle permet de passer d'une
+observation à son rang dans la distribution, puis d'un rang ou d'une
+proportion à une valeur sur l'échelle originale.
+
+## Explorer avec *simNormal*
+
+Commencez avec une probabilité de 0,50 en mode **Inférieure**. La valeur
+obtenue doit coïncider avec $\mu$. Faites ensuite augmenter
+progressivement la probabilité : la borne se déplace vers la droite. En
+la faisant diminuer, elle se déplace vers la gauche.
+
+Passez ensuite au mode **Supérieure** avec la même probabilité. Le sens
+du déplacement s'inverse, puisque l'aire demandée se trouve maintenant à
+droite de la borne.
+
+Les situations faisant intervenir deux bornes permettent d'examiner la
+symétrie de la distribution. Pour une région centrale, les deux bornes
+sont équidistantes de $\mu$. Lorsque $\sigma$ augmente, elles
+s'éloignent toutes les deux du centre, mais la probabilité comprise
+entre elles demeure inchangée.
+
+L'intérêt de ces manipulations est précisément de dissocier deux choses
+que l'on confond facilement : **la probabilité**, qui est une aire, et
+**le quantile**, qui est une position sur l'axe de $X$.
+
+## Ce qu'il faut retenir
+
+Un quantile est une valeur qui délimite une proportion déterminée de la
+distribution. Pour une probabilité cumulative $p$, il est obtenu en
+inversant la fonction de répartition. Dans une distribution normale,
+
+$$
+x=\mu+\sigma\Phi^{-1}(p).
+$$
+
+Une probabilité inférieure fournit directement une probabilité
+cumulative. Une probabilité supérieure doit d'abord être transformée en
+son complément. Lorsqu'une probabilité est répartie symétriquement entre
+une région centrale et les deux queues, la symétrie de la normale permet
+de déterminer les probabilités cumulatives associées aux deux bornes.
+
+Après avoir exploré théoriquement les passages **valeur → probabilité**
+et **probabilité → valeur**, nous pouvons maintenant quitter
+momentanément la distribution idéale et observer ce qui se produit
+lorsqu'on tire réellement un échantillon aléatoire d'une distribution
+normale.

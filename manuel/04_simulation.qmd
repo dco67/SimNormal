@@ -1,0 +1,248 @@
+# De la distribution théorique aux observations
+
+Jusqu'à maintenant, nous avons travaillé avec une distribution normale
+théorique parfaitement définie par sa moyenne $\mu$ et son écart-type
+$\sigma$. Sa courbe est lisse, ses probabilités sont déterminées
+exactement et ses caractéristiques sont connues. Un échantillon
+aléatoire tiré de cette distribution est nécessairement moins régulier :
+ses observations varient d'un tirage à l'autre et ses caractéristiques
+ne coïncident généralement pas exactement avec celles du modèle.
+
+L'onglet **Simulation** de *simNormal* permet d'examiner directement
+cette différence entre **ce que prévoit le modèle** et **ce que l'on
+observe dans un échantillon**. Cette distinction est fondamentale en
+statistique. Une distribution théorique décrit un mécanisme
+probabiliste; un échantillon n'en constitue qu'une réalisation
+particulière.
+
+## Générer un échantillon normal
+
+Supposons que
+
+$$
+X\sim N(\mu,\sigma).
+$$
+
+Lorsque *simNormal* génère un échantillon de taille $n$, chaque
+observation est tirée aléatoirement de cette distribution. Les
+paramètres $\mu$ et $\sigma$ décrivent donc la population théorique
+utilisée pour produire les données; ils ne sont pas les statistiques
+calculées dans l'échantillon.
+
+Deux échantillons générés avec exactement les mêmes valeurs de $\mu$,
+$\sigma$ et $n$ ne contiennent normalement pas les mêmes observations.
+Leur moyenne, leur écart-type, leur histogramme et les proportions
+observées dans différents intervalles varieront également. Cette
+variation n'indique pas que le modèle a changé : elle résulte simplement
+du caractère aléatoire de l'échantillonnage.
+
+Le bouton **Générer un nouvel échantillon** permet précisément
+d'observer ce phénomène. En conservant tous les paramètres constants et
+en générant plusieurs échantillons successifs, on obtient plusieurs
+réalisations différentes d'une même distribution théorique.
+
+## Histogramme, densité empirique et densité théorique
+
+Le graphique de simulation superpose plusieurs représentations qu'il
+faut distinguer. L'histogramme résume la répartition des observations
+dans l'échantillon. Sa forme dépend donc des données effectivement
+obtenues et varie d'un échantillon à l'autre.
+
+La densité empirique fournit une représentation lissée de ces mêmes
+observations. Elle aide à percevoir la forme générale de l'échantillon
+sans dépendre aussi directement du découpage de l'histogramme en
+classes.
+
+La densité normale théorique correspond, elle, à la distribution définie
+par les paramètres $\mu$ et $\sigma$ utilisés pour générer
+l'échantillon. Contrairement aux deux représentations empiriques, elle
+ne varie pas lorsque l'on génère un nouvel échantillon avec les mêmes
+paramètres.
+
+Il ne faut donc pas s'attendre à une superposition parfaite. Le
+graphique est intéressant précisément parce que les données observées
+fluctuent autour du modèle qui les a produites.
+
+## L'effet de la taille de l'échantillon
+
+La taille $n$ joue un rôle particulièrement visible dans la simulation.
+Avec un petit échantillon, le hasard peut produire une répartition assez
+irrégulière. L'histogramme peut sembler asymétrique, présenter des creux
+ou des concentrations locales et s'écarter sensiblement de la courbe
+théorique, même si toutes les observations ont réellement été générées à
+partir d'une distribution normale.
+
+Lorsque $n$ augmente, les irrégularités dues au hasard tendent à devenir
+moins importantes relativement à l'ensemble des observations.
+L'histogramme et la densité empirique reproduisent généralement plus
+fidèlement la forme de la distribution théorique, et les statistiques
+calculées dans l'échantillon tendent à se rapprocher des valeurs
+attendues.
+
+Cette convergence ne signifie pas qu'un grand échantillon devient
+identique à la population. Une composante aléatoire subsiste toujours.
+Elle signifie plutôt que les écarts relatifs entre les caractéristiques
+empiriques et théoriques deviennent généralement plus petits lorsque
+l'information disponible augmente.
+
+Une exploration simple consiste à comparer successivement des
+échantillons de $n=50$, $n=500$ et $n=5000$, puis à générer plusieurs
+échantillons pour chaque taille. L'objectif n'est pas de trouver une
+taille à partir de laquelle tout devient « normal », mais d'observer
+comment la stabilité empirique évolue avec $n$.
+
+## Comparer une probabilité théorique et une proportion observée
+
+L'onglet **Simulation** permet de choisir un intervalle et de comparer
+deux quantités. La probabilité théorique est déterminée par la
+distribution normale :
+
+$$
+P(a\leq X\leq b)
+=
+F(b)-F(a).
+$$
+
+La proportion empirique est calculée directement dans l'échantillon :
+
+$$
+\hat p=
+\frac{\text{nombre d’observations comprises entre }a\text{ et }b}{n}.
+$$
+
+Ces deux nombres répondent à des questions apparentées, mais ils ne sont
+pas de même nature. La probabilité théorique décrit la proportion
+attendue dans le modèle. La proportion empirique décrit ce qui s'est
+effectivement produit dans un échantillon particulier.
+
+Si la probabilité théorique vaut environ 0,683 entre $\mu-\sigma$ et
+$\mu+\sigma$, un échantillon de données normales n'a aucune obligation
+de contenir exactement 68,3 % de ses observations dans cet intervalle.
+Il peut en contenir un peu plus ou un peu moins. En répétant
+l'expérience, la proportion observée fluctue autour de la valeur
+théorique.
+
+L'important n'est donc pas d'obtenir l'égalité, mais de comprendre
+pourquoi un écart est attendu.
+
+## Comparer les caractéristiques théoriques et observées
+
+Le tableau de l'onglet **Simulation** pousse la comparaison plus loin en
+mettant côte à côte plusieurs caractéristiques de la distribution
+théorique et leurs valeurs observées dans l'échantillon.
+
+Pour une distribution normale, la moyenne théorique est
+
+$$
+E(X)=\mu,
+$$
+
+et sa variance est
+
+$$
+\operatorname{Var}(X)=\sigma^2.
+$$
+
+L'écart-type théorique est donc $\sigma$. Dans l'échantillon, la
+moyenne, la variance et l'écart-type sont calculés à partir des
+observations et fluctuent autour de ces valeurs.
+
+La distribution normale est symétrique, ce qui correspond à une
+asymétrie théorique égale à 0. Sa kurtose conventionnelle est égale à 3.
+Il faut distinguer cette quantité de l'**excès de kurtose**, qui
+soustrait 3 à la kurtose conventionnelle et vaut donc 0 pour une
+distribution normale. Dans *simNormal*, la comparaison utilise la
+kurtose conventionnelle; la valeur théorique pertinente est donc 3.
+
+Les quartiles théoriques sont des quantiles de la distribution. Le
+premier quartile correspond à la probabilité cumulative 0,25, la médiane
+à 0,50 et le troisième quartile à 0,75. Les quartiles observés sont
+calculés à partir de l'échantillon et ne coïncident généralement pas
+exactement avec ces valeurs théoriques.
+
+## Minimum et maximum : un cas particulier
+
+La distribution normale s'étend théoriquement de $-\infty$ à $+\infty$.
+Elle n'a donc ni minimum ni maximum finis :
+
+$$
+\min(X)=-\infty,
+\qquad
+\max(X)=+\infty.
+$$
+
+Un échantillon, en revanche, contient un nombre fini d'observations et
+possède nécessairement une plus petite et une plus grande valeur
+observée. Ces extrêmes dépendent fortement du hasard et de la taille de
+l'échantillon.
+
+Avec un grand $n$, on dispose de davantage d'occasions d'observer des
+valeurs éloignées de la moyenne. Le minimum peut donc devenir plus
+faible et le maximum plus élevé lorsque la taille de l'échantillon
+augmente. Il serait erroné d'interpréter ce phénomène comme une
+détérioration de l'ajustement à la normale : il est au contraire
+parfaitement compatible avec une distribution dont les queues s'étendent
+indéfiniment.
+
+## Un échantillon normal n'a pas besoin d'avoir l'air parfaitement normal
+
+L'une des leçons les plus importantes de la simulation est qu'un
+échantillon provenant d'une distribution normale n'est pas lui-même une
+courbe normale. C'est un ensemble fini de valeurs aléatoires.
+
+Avec peu d'observations, un histogramme peut présenter une apparence
+assez éloignée de la cloche théorique. Même avec un échantillon beaucoup
+plus grand, de petites irrégularités subsistent. La normalité décrit le
+mécanisme probabiliste qui génère les observations; elle ne garantit pas
+une reproduction graphique parfaite de la fonction de densité dans
+chaque échantillon.
+
+Cette distinction est importante lorsqu'on examine des données réelles.
+Une distribution empirique n'a pas besoin d'être parfaitement symétrique
+ou parfaitement lisse pour être compatible avec un modèle normal.
+Inversement, un histogramme qui ressemble vaguement à une cloche ne
+suffit pas, à lui seul, à démontrer que le modèle normal est approprié.
+
+Cette distinction entre modèle théorique et données observées est également mise en évidence dans le *NIST/SEMATECH e-Handbook of Statistical Methods* [@nist_normal_data].
+
+## Explorer avec *simNormal*
+
+Commencez par fixer $\mu$ et $\sigma$, puis générez plusieurs
+échantillons de même taille. Observez les changements dans
+l'histogramme, la densité empirique, la proportion comprise entre les
+bornes choisies et les statistiques descriptives. La distribution
+théorique demeure la même pendant que les résultats empiriques changent.
+
+Refaites ensuite l'expérience avec différentes valeurs de $n$. Les
+petits échantillons mettent en évidence la variabilité d'un tirage à
+l'autre; les grands échantillons permettent de voir plus clairement le
+rapprochement entre les caractéristiques observées et celles du modèle.
+
+Enfin, choisissez un intervalle simple, par exemple de $\mu-\sigma$ à
+$\mu+\sigma$. Comparez la probabilité théorique à la proportion
+empirique, puis générez plusieurs nouveaux échantillons. Cette
+répétition donne une représentation très concrète de ce que signifie une
+probabilité théorique : non pas une proportion qui doit apparaître
+exactement dans chaque échantillon, mais une caractéristique stable du
+mécanisme qui produit les observations.
+
+## Ce qu'il faut retenir
+
+Une distribution normale théorique et un échantillon tiré de cette
+distribution ne doivent pas être confondus. La première est définie
+exactement par $\mu$ et $\sigma$; le second est une réalisation
+aléatoire finie dont l'apparence et les statistiques varient d'un tirage
+à l'autre.
+
+Les probabilités et les caractéristiques théoriques constituent des
+valeurs de référence. Les proportions, moyennes, écarts-types,
+quartiles, coefficients d'asymétrie et kurtoses observés fluctuent
+autour de ces références. Lorsque la taille de l'échantillon augmente,
+les résultats empiriques deviennent généralement plus stables et
+reproduisent plus fidèlement les propriétés du modèle.
+
+Après cette confrontation entre théorie et observations, le prochain
+chapitre reviendra à la distribution normale standard pour comprendre
+comment lire les **tables de la normale**, outils historiques qui
+rendent particulièrement visible le lien entre un score $z$ et l'aire
+qui lui correspond.
